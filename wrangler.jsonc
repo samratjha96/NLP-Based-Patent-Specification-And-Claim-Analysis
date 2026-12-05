@@ -3,6 +3,8 @@
   "name": "patentagility-demo",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-07-26",
+  "workers_dev": true,
+  "routes": [{ "pattern": "patentagility.vasukiworks.com", "custom_domain": true }],
   "assets": {
     "directory": "./web",
     "binding": "ASSETS",
