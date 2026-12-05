@@ -1,6 +1,8 @@
 import { Container } from "@cloudflare/containers";
 
 const DEMO_INSTANCE = "author-demo";
+const LEGACY_HOST = "patentagility-demo.zasamrat.workers.dev";
+const CANONICAL_HOST = "patentagility.vasukiworks.com";
 const ANALYSIS_ROUTES = new Set([
   "/v1/patents/lookup",
   "/v1/support/search",
@@ -62,7 +64,19 @@ function jsonResponse(body, status, headers = {}) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === LEGACY_HOST) {
+      url.hostname = CANONICAL_HOST;
+      return Response.redirect(
+        url.toString(),
+        request.method === "GET" || request.method === "HEAD" ? 301 : 308,
+      );
+    }
+
     const { pathname } = url;
+
+    if (pathname === "/") {
+      return env.ASSETS.fetch(request);
+    }
 
     if (pathname === "/metrics") {
       return jsonResponse({ error: "not_found" }, 404);

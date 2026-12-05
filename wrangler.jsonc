@@ -8,7 +8,7 @@
   "assets": {
     "directory": "./web",
     "binding": "ASSETS",
-    "run_worker_first": ["/app/*", "/v1/*", "/metrics", "/favicon.ico"]
+    "run_worker_first": ["/", "/app/*", "/v1/*", "/metrics", "/favicon.ico"]
   },
   "ratelimits": [
     {
